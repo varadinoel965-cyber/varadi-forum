@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d18">
+  <meta name="description" content="Váradi Fórum – magyar közösség informatika, mindennapok és kulturált beszélgetések számára.">
+  <title>Váradi Fórum – Egy közösség, sok gondolat</title>
+  <link rel="preconnect" href="/">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#kezdolap" aria-label="Váradi Fórum – Kezdőlap">
+      <span class="brand-mark">VF</span>
+      <span class="brand-copy"><strong>VÁRADI FÓRUM</strong><small>EGY KÖZÖSSÉG, SOK GONDOLAT</small></span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Fő navigáció">
+      <button class="nav-link active" data-go="home">Kezdőlap</button>
+      <button class="nav-link" data-go="tortenet">Történet</button>
+      <button class="nav-link" data-go="velemenynyilvanitas">Vélemények</button>
+      <button class="nav-link" data-go="szamitastechnika">Számítástechnika</button>
+      <button class="nav-link" data-go="promtok">Promtok</button>
+      <button class="nav-link" data-go="bejelentesek">Bejelentések</button>
+      <button class="nav-link" data-go="chat">Chat</button>
+      <button class="nav-link nav-link-last" data-go="munkakereses-baratkereses">Kapcsolatok</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn search-toggle" id="search-toggle" aria-label="Keresés" title="Keresés">⌕</button>
+      <div id="guest-actions" class="guest-actions">
+        <button class="btn btn-quiet btn-small" id="login-open">Belépés</button>
+        <button class="btn btn-primary btn-small" id="register-open">Regisztráció</button>
+      </div>
+      <div id="user-actions" class="user-actions hidden">
+        <button class="user-pill" id="profile-open"><span class="user-avatar" id="user-avatar">?</span><span id="user-name">Felhasználó</span><span class="role-dot" id="role-dot"></span></button>
+        <button class="icon-btn" id="logout-button" title="Kijelentkezés" aria-label="Kijelentkezés">↗</button>
+      </div>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Menü megnyitása">☰</button>
+    </div>
+  </header>
+
+  <div class="search-panel hidden" id="search-panel">
+    <form id="search-form" class="search-form">
+      <span>⌕</span><input id="search-input" type="search" placeholder="Keress témák, ötletek és bejegyzések között…" maxlength="80" aria-label="Keresés">
+      <button class="btn btn-primary btn-small" type="submit">Keresés</button>
+    </form>
+    <div id="search-results" class="search-results"></div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero page-width" id="home-hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> MAGYAR ONLINE KÖZÖSSÉG</div>
+        <h1>Üdvözlünk a<br><span>Váradi Fórumon.</span></h1>
+        <p class="hero-lead">Egy hely, ahol a technológia találkozik a mindennapokkal, a kérdésekből beszélgetések, az ötletekből pedig közös gondolatok születnek.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-large" id="hero-register">Csatlakozom a közösséghez <span>→</span></button>
+          <button class="btn btn-outline btn-large" data-go="tortenet">Ismerd meg a fórumot</button>
+        </div>
+        <div class="hero-note"><span class="note-icon">✦</span> Tisztelet. Kíváncsiság. Közösség.</div>
+      </div>
+      <div class="hero-art" aria-label="Digitális közösséget jelképező grafika">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-core"><div class="core-glow"></div><span>VF</span><small>KÖZÖSSÉG</small></div>
+        <div class="float-chip chip-code"><b>01</b><span>TECHNOLÓGIA</span></div>
+        <div class="float-chip chip-chat"><b>02</b><span>BESZÉLGETÉS</span></div>
+        <div class="float-chip chip-ideas"><b>03</b><span>ÖTLETEK</span></div>
+        <div class="spark spark-a">✦</div><div class="spark spark-b">＋</div><div class="spark spark-c">·</div>
+      </div>
+    </section>
+
+    <section class="trust-strip page-width" aria-label="A közösség alapelvei">
+      <div><span class="strip-icon">⌘</span><span><b>Érdeklődés</b><small>Mindig tanulhatunk valamit</small></span></div>
+      <div><span class="strip-icon">◎</span><span><b>Nyitottság</b><small>Más nézőpontok meghallgatása</small></span></div>
+      <div><span class="strip-icon">♧</span><span><b>Biztonság</b><small>Figyelmes, kulturált közeg</small></span></div>
+      <div><span class="strip-icon">✧</span><span><b>Közösség</b><small>Kapcsolódás közös témákon át</small></span></div>
+    </section>
+
+    <section class="page-width section-block" id="sections-block">
+      <div class="section-heading">
+        <div><div class="eyebrow">FEDEZD FEL</div><h2>A fórum hét világa</h2><p>Válaszd ki azt a témát, amelyik most a leginkább érdekel.</p></div>
+        <div class="heading-mark">07 <span>FÓRUMRÉSZ</span></div>
+      </div>
+      <div class="section-grid" id="section-grid">
+        <button class="section-card" data-go="tortenet"><span class="card-index">01 / ISMERET</span><span class="section-icon">⌁</span><strong>Történet</strong><span>Az informatika, az internet és a mindennapok története.</span><i>Megnyitás →</i></button>
+        <button class="section-card" data-go="velemenynyilvanitas"><span class="card-index">02 / BESZÉLGETÉS</span><span class="section-icon">◉</span><strong>Véleménynyilvánítás</strong><span>Oszd meg a gondolataidat, és hallgasd meg másokét.</span><i>Megnyitás →</i></button>
+        <button class="section-card" data-go="szamitastechnika"><span class="card-index">03 / TECHNOLÓGIA</span><span class="section-icon">▣</span><strong>Számítástechnika</strong><span>Hardver, szoftver, rendszerek és informatikai segítség.</span><i>Megnyitás →</i></button>
+        <button class="section-card" data-go="promtok"><span class="card-index">04 / ALKOTÁS</span><span class="section-icon">✳</span><strong>Promtok</strong><span>AI-ötletek, jól megfogalmazott promptok és inspiráció.</span><i>Megnyitás →</i></button>
+        <button class="section-card" data-go="bejelentesek"><span class="card-index">05 / HÍREK</span><span class="section-icon">⚑</span><strong>Bejelentések</strong><span>Hivatalos hírek, fejlesztések és fontos tudnivalók.</span><i>Megnyitás →</i></button>
+        <button class="section-card" data-go="chat"><span class="card-index">06 / KAPCSOLAT</span><span class="section-icon">▤</span><strong>Chat</strong><span>Élő, közös beszélgetés a fórum tagjaival.</span><i>Megnyitás →</i></button>
+        <button class="section-card section-card-wide" data-go="munkakereses-baratkereses"><span class="card-index">07 / KÖZÖSSÉG</span><span class="section-icon">♧</span><strong>Munkakeresés és Barátkeresés</strong><span>Találj közös érdeklődést, projektötletet, játékostársat vagy csapattársat.</span><i>Megnyitás →</i></button>
+      </div>
+    </section>
+
+    <section class="story-band">
+      <div class="page-width story-inner">
+        <div class="story-visual"><div class="story-visual-grid"></div><div class="story-big-number">1950<span>—</span>2026</div><div class="story-orb">∞</div><div class="story-caption">AZ ÖTLETEKTŐL A KAPCSOLATOKIG</div></div>
+        <div class="story-copy"><div class="eyebrow">A TECHNOLÓGIA TÖRTÉNETE</div><h2>A számítógépek világától<br><span>a közös gondolatokig.</span></h2><p>Az informatika útja a hatalmas, szobányi gépektől a zsebünkben hordott eszközökig vezetett. A személyi számítógépek, a világháló, az okostelefonok és a mesterséges intelligencia mind új lehetőségeket nyitottak meg.</p><p>A Váradi Fórum ezt a kíváncsiságot szeretné közösséggé formálni: beszélgessünk a technológiáról, az életről, a tapasztalatainkról és azokról az ötletekről, amelyek előrevisznek.</p><button class="text-link" data-go="tortenet">Tovább a történethez <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section class="page-width values-section">
+      <div class="values-head"><div class="eyebrow">AMIBEN HISZÜNK</div><h2>Jó beszélgetésekből<br><span>erős közösség épül.</span></h2></div>
+      <div class="values-list">
+        <article><span>01</span><div><h3>Mondd el, amit gondolsz</h3><p>A véleménykülönbség természetes. Érvelj, kérdezz, és közben tartsd tiszteletben a másikat.</p></div></article>
+        <article><span>02</span><div><h3>Oszd meg, amit megtanultál</h3><p>Egy hasznos tipp, egy megoldott technikai hiba vagy egy új nézőpont másnak is segítség lehet.</p></div></article>
+        <article><span>03</span><div><h3>Figyeljünk egymás biztonságára</h3><p>Ne ossz meg jelszót, pontos lakcímet, telefonszámot vagy más érzékeny személyes adatot.</p></div></article>
+      </div>
+    </section>
+
+    <section class="join-banner page-width"><div><div class="eyebrow">A TE HELYED IS ITT VAN</div><h2>Legyen a következő gondolat<br><span>a tiéd.</span></h2><p>Csatlakozz becenévvel, és kapcsolódj a közösséghez!</p></div><button class="btn btn-primary btn-large" id="banner-register">Regisztrálok <span>→</span></button></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-main">
+      <div class="footer-brand"><a class="brand" href="#kezdolap"><span class="brand-mark">VF</span><span class="brand-copy"><strong>VÁRADI FÓRUM</strong><small>EGY KÖZÖSSÉG, SOK GONDOLAT</small></span></a><p>Egy magyar közösség, ahol a technológia, a mindennapok és az emberi kapcsolatok találkoznak.</p></div>
+      <div class="footer-column"><b>Fórumrészek</b><button data-go="tortenet">Történet</button><button data-go="velemenynyilvanitas">Véleménynyilvánítás</button><button data-go="szamitastechnika">Számítástechnika</button><button data-go="promtok">Promtok</button></div>
+      <div class="footer-column"><b>Közösség</b><button data-go="bejelentesek">Bejelentések</button><button data-go="chat">Chat</button><button data-go="munkakereses-baratkereses">Munkakeresés és Barátkeresés</button><button data-go="help">Súgó és szabályok</button></div>
+      <div class="footer-column"><b>Fiókom</b><button data-go="settings">Beállítások</button><button data-go="profile">Profilom</button><button data-go="privacy">Adatvédelem</button><button data-go="contact">Kapcsolat</button></div>
+    </div>
+    <div class="footer-bottom page-width"><span>© <span id="year-now">2026</span> Váradi Fórum. Minden jog fenntartva.</span><span>Fórumtulajdonos: <b>Váradi Noel Áron</b></span><span class="footer-status"><i></i> A közösség épül</span></div>
+  </footer>
+
+  <dialog class="modal" id="auth-modal">
+    <button class="modal-close" data-close="auth-modal" aria-label="Bezárás">×</button>
+    <div class="modal-brand"><span class="brand-mark">VF</span><span>VÁRADI FÓRUM</span></div>
+    <div id="auth-content"></div>
+  </dialog>
+
+  <dialog class="modal modal-wide" id="compose-modal">
+    <button class="modal-close" data-close="compose-modal" aria-label="Bezárás">×</button>
+    <div id="compose-content"></div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
