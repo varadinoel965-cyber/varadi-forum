@@ -1,0 +1,29 @@
+{
+  "name": "varadi-forum",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Magyar közösségi fórum – Váradi Fórum",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:init": "node scripts/init-db.js",
+    "owner:create": "node scripts/create-owner.js",
+    "check": "node --check server.js && node --check public/app.js && node --check scripts/create-owner.js && node --check scripts/init-db.js"
+  },
+  "dependencies": {
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.3",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.4"
+  }
+}
